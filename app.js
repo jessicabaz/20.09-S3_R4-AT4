@@ -4,20 +4,20 @@ const PORT = 3000;
 
 const fs = require("fs"); 
 
-app.get("/usuarios", (req, res)=>{
+app.get("/eventos", (req, res)=>{
 
     try{
-        const data = fs.readFileSync("./usuarios.json", "utf-8");
-        let usuarios = JSON.parse(data);
+        const data = fs.readFileSync("./eventos.json", "utf-8");
+        let eventos = JSON.parse(data);
 
-        const {nomeUsuarios} = req.query;
-        if(nomeUsuarios) {
-            usuarios = usuarios.filter(usuario=>
-                usuario.nome.toLowerCase() 
-                .includes(nomeUsuarios.toLowerCase()));
+        const {dataEventos} = req.query;
+        if(dataEventos) {
+            eventos = eventos.filter(eventos=>
+                eventos.data.toLowerCase() 
+                .includes(dataEventos.toLowerCase()));
         }
 
-        res.status(200).json(usuarios);
+        res.status(200).json(eventos);
 
     } catch(error){
         console.error("Error ao ler arquivo JSON: ", error);
